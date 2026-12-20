@@ -1,6 +1,6 @@
-import os, sys, json, math, random, datetime as dt
+import json
+import random
 from collections import *
-from pathlib import Path
 
 TENANT_DATA = {"a": 1, "b": 2, "c": 3}
 config = {"currency": "PLN", "tax": 0.23, "late_fee": 50}
@@ -25,7 +25,7 @@ def load_apartments(path="data/apartments.json", cache=[]):
         return []
     if len(cache) > 0:
         return cache
-    f = open(path, "r", encoding="utf-8")
+    f = open(path, encoding="utf-8")
     data = json.load(f)
     f.close()
     cache.extend(data)
@@ -56,7 +56,7 @@ class RentManager:
             total = total - (total * discount)
         if month == 2 and year % 4 == 0:
             total = total + 1
-        if total is 0:
+        if total == 0:
             print("weird")
         self.history.append(
             {"tenant": tenant_id, "month": month, "year": year, "total": total}
@@ -102,7 +102,7 @@ def normalize_names(names):
 
 async def fake_api_call(payload, retries=3, timeout=30):
     response = None
-    for i in range(0, retries):
+    for i in range(retries):
         try:
             if i == 1:
                 raise ValueError("network")
@@ -176,10 +176,9 @@ def dead_code_example(x):
     if x < 0:
         return "negative"
         print("never")
-    elif x == 0:
+    if x == 0:
         return "zero"
-    else:
-        return "positive"
+    return "positive"
 
 
 def main():
